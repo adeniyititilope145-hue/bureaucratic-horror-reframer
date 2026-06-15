@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background-color: #d8d8d2;
+    color: #161616;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  code, pre, .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Fluorescent light flicker effect */
+@keyframes flicker {
+  0% { opacity: 0.97; }
+  3% { opacity: 0.92; }
+  6% { opacity: 0.98; }
+  15% { opacity: 0.93; }
+  16% { opacity: 0.99; }
+  25% { opacity: 0.95; }
+  26% { opacity: 0.85; }
+  27% { opacity: 0.98; }
+  50% { opacity: 0.96; }
+  51% { opacity: 0.91; }
+  52% { opacity: 0.97; }
+  80% { opacity: 0.95; }
+  81% { opacity: 0.88; }
+  82% { opacity: 0.98; }
+  100% { opacity: 0.97; }
+}
+
+.flicker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.015);
+  pointer-events: none;
+  z-index: 9999;
+  animation: flicker 8s infinite;
+}
+
+/* Scanline effect */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.04) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.01),
+    rgba(0, 255, 0, 0.005),
+    rgba(0, 0, 255, 0.01)
+  );
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Paper texture overlay */
+.paper-texture {
+  background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0),
+                    radial-gradient(rgba(0,0,0,0.02) 1px, transparent 0);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+/* CRT Screen curve & vignette */
+.crt-vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 80px rgba(0,0,0,0.15);
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* Custom scrollbar for retro feel */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #d8d8d2;
+  border-left: 2px solid #2f2f2f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6b7d6b;
+  border: 3px solid #d8d8d2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #556355;
+}
+
+/* Print styles to make the form look like a real printed document */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .paper-form {
+    box-shadow: none !important;
+    border: 1px solid black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: white !important;
+  }
+}
